@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sensing Platform — Boreas</title>
     <meta name="description"
-        content="Continuous per-employee heat strain monitoring, intelligent break scheduling, and predictive analytics. Real-time core body temperature tracking at AED 200–400 per sensor.">
+        content="Continuous per-employee heat strain monitoring, intelligent break scheduling, and predictive analytics for managing occupational heat stress.">
     <link rel="icon" type="image/png" href="images/Boreas_Logo_Blue.png">
     <link rel="stylesheet" href="styles.css">
     <style>
@@ -216,7 +216,7 @@
                     style="background:var(--grad-blue);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">Platform</span>
             </h1>
             <p>Continuous per-employee heat strain monitoring, intelligent break scheduling, and predictive analytics
-                for occupational heat stress management, at a lower cost than every major competitor.</p>
+                for occupational heat stress management, with indicative pricing designed to be accessible at scale.</p>
             <div style="margin-top:1.75rem;display:flex;gap:1rem;flex-wrap:wrap;">
                 <a href="platform.html" class="btn btn-primary">Add Active Cooling →</a>
                 <a href="#specs" class="btn btn-secondary">Technical Specs</a>
@@ -255,8 +255,7 @@
                     <div class="big-num"
                         style="font-family:var(--font-primary);font-size:2.5rem;font-weight:900;background:var(--grad-blue);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">
                         AED 200–400</div>
-                    <div class="sub" style="font-size:0.85rem;margin-top:0.5rem;">Per sensor vs ~AED 900–1,500 for
-                        competitors</div>
+                    <div class="sub" style="font-size:0.85rem;margin-top:0.5rem;">Indicative per-worker hardware cost envelope</div>
                 </div>
             </div>
         </div>
@@ -278,18 +277,8 @@
                         <div class="timeline-line"></div>
                     </div>
                     <div class="timeline-content">
-                        <h4>Real-Time Biometric Monitoring</h4>
-                        <p>A chest-mounted sensor continuously measures core body temperature (±0.2°C), heart rate (±2
-                            bpm), skin temperature, and derived physiological Heat Strain Index (HSI). Comparable accuracy to CORE 2 at half the price.</p>
-                        <div class="metrics-row mt-2">
-                            <div class="metric-chip blue"><span class="chip-val"
-                                    style="color:var(--color-accent2);">±0.2°C</span><span class="chip-label">Core temp
-                                    accuracy</span></div>
-                            <div class="metric-chip blue"><span class="chip-val" style="color:var(--color-accent2);">±2
-                                    bpm</span><span class="chip-label">Heart rate accuracy</span></div>
-                            <div class="metric-chip blue"><span class="chip-val" style="color:var(--color-accent2);">5–7
-                                    days</span><span class="chip-label">Battery per charge</span></div>
-                        </div>
+                        <h4>Real-Time Worker Monitoring</h4>
+                        <p>The platform ingests continuous signals related to worker heat strain and activity, generating a real-time Heat Strain Index (HSI) for each person and flagging when conditions warrant intervention.</p>
                     </div>
                 </div>
 
@@ -341,7 +330,7 @@
         <div class="section-inner">
             <div class="two-col reveal" style="gap:3rem;align-items:center;">
                 <div style="border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-card);">
-                    <img src="images/img_sensor_device.png" alt="Boreas biometric sensor device"
+                    <img src="images/img_sensor_device.png" alt="Boreas sensing device concept"
                         style="width:100%;height:auto;display:block;">
                 </div>
                 <div>
@@ -391,69 +380,54 @@
     <!-- ── Technical Specs ── -->
     <section id="specs" class="section">
         <div class="section-inner">
-            <span class="section-label reveal">Technical Specifications</span>
-            <h2 class="section-title reveal">Sensor Hardware</h2>
+            <span class="section-label reveal">Technical Overview</span>
+            <h2 class="section-title reveal">Platform Characteristics</h2>
 
             <div class="specs-grid reveal mt-3">
                 <div class="spec-cell">
-                    <div class="spec-key">Core Temp Accuracy</div>
-                    <div class="spec-val orange">±0.2°C</div>
-                    <div class="spec-sub">Mean deviation vs gold-standard core temperature measurement</div>
+                    <div class="spec-key">Coverage</div>
+                    <div class="spec-val orange">Per-worker</div>
+                    <div class="spec-sub">Designed for continuous monitoring of individual workers in the field.</div>
                 </div>
                 <div class="spec-cell">
-                    <div class="spec-key">Heart Rate Accuracy</div>
-                    <div class="spec-val blue">±2 bpm</div>
-                    <div class="spec-sub">Via PPG sensor (MAX30101)</div>
+                    <div class="spec-key">Environment</div>
+                    <div class="spec-val blue">Field-ready</div>
+                    <div class="spec-sub">Targeted for outdoor industrial and construction environments.</div>
                 </div>
                 <div class="spec-cell">
-                    <div class="spec-key">Battery Life</div>
-                    <div class="spec-val green">5–7 days</div>
-                    <div class="spec-sub">Continuous monitoring; BLE 5.0 low-energy</div>
+                    <div class="spec-key">Data</div>
+                    <div class="spec-val green">Real-time</div>
+                    <div class="spec-sub">Streams heat-strain indicators for live dashboards and alerts.</div>
                 </div>
                 <div class="spec-cell">
-                    <div class="spec-key">Weight</div>
-                    <div class="spec-val orange">~10 g</div>
-                    <div class="spec-sub">Sensor only; ~15 g with chest clip</div>
+                    <div class="spec-key">Analytics</div>
+                    <div class="spec-val orange">Fleet view</div>
+                    <div class="spec-sub">Aggregated insights across crews, shifts, and worksites.</div>
                 </div>
                 <div class="spec-cell">
-                    <div class="spec-key">Dimensions</div>
-                    <div class="spec-val blue">42×30×8 mm</div>
-                    <div class="spec-sub">Comparable to CORE 2 (41.9×29.4×7.1 mm)</div>
+                    <div class="spec-key">Break Logic</div>
+                    <div class="spec-val blue">Individualized</div>
+                    <div class="spec-sub">Work/rest schedules tailored to each worker’s heat response.</div>
                 </div>
                 <div class="spec-cell">
-                    <div class="spec-key">Water Resistance</div>
-                    <div class="spec-val cyan">IP67</div>
-                    <div class="spec-sub">Submersible 1 m / 30 min; sweat and washdown proof</div>
+                    <div class="spec-key">Forecasting</div>
+                    <div class="spec-val cyan">Forward-looking</div>
+                    <div class="spec-sub">Incorporates upcoming weather and historical data to plan ahead.</div>
                 </div>
                 <div class="spec-cell">
-                    <div class="spec-key">Connectivity</div>
-                    <div class="spec-val orange">BLE 5.0</div>
-                    <div class="spec-sub">+ ANT+; optional LTE-M/NB-IoT for remote sites</div>
+                    <div class="spec-key">Integration</div>
+                    <div class="spec-val orange">Flexible</div>
+                    <div class="spec-sub">Intended to connect with existing safety, HR, or operations tooling.</div>
                 </div>
                 <div class="spec-cell">
-                    <div class="spec-key">Recharge Duration</div>
-                    <div class="spec-val blue">~60 min</div>
-                    <div class="spec-sub">Via USB-C magnetic adapter to full charge</div>
-                </div>
-                <div class="spec-cell">
-                    <div class="spec-key">Operating Range</div>
-                    <div class="spec-val green">−20 to +55°C</div>
-                    <div class="spec-sub">0–100% RH; tropical, arid, and humid climates</div>
-                </div>
-                <div class="spec-cell">
-                    <div class="spec-key">On-Device Storage</div>
-                    <div class="spec-val cyan">≥48 hr</div>
-                    <div class="spec-sub">Continuous data; cloud sync for analytics</div>
-                </div>
-                <div class="spec-cell">
-                    <div class="spec-key">Durability</div>
-                    <div class="spec-val orange">&gt;3 years</div>
-                    <div class="spec-sub">IP67 polycarbonate housing under field conditions</div>
-                </div>
-                <div class="spec-cell">
-                    <div class="spec-key">Retail Price</div>
+                    <div class="spec-key">Indicative Pricing</div>
                     <div class="spec-val blue">AED 200–400</div>
-                    <div class="spec-sub">+ AED 20–60/worker/month platform subscription</div>
+                    <div class="spec-sub">+ AED 20–60/worker/month for software and analytics (directional only).</div>
+                </div>
+                <div class="spec-cell">
+                    <div class="spec-key">Status</div>
+                    <div class="spec-val green">In development</div>
+                    <div class="spec-sub">All specifications and figures shown are non-binding and may change.</div>
                 </div>
             </div>
         </div>
@@ -462,76 +436,13 @@
     <!-- ── Technical Specs ── -->
     <section class="section">
         <div class="section-inner">
-            <span class="section-label reveal">Competitive Landscape</span>
-            <h2 class="section-title reveal">How We Compare</h2>
+            <span class="section-label reveal">Positioning</span>
+            <h2 class="section-title reveal">How It Fits Your Stack</h2>
 
             <div class="cmp-table-wrap reveal">
-                <table class="cmp-table">
-                    <thead>
-                        <tr>
-                            <th>Product</th>
-                            <th>Price</th>
-                            <th>Battery</th>
-                            <th>Weight</th>
-                            <th>IP Rating</th>
-                            <th>Fleet Analytics</th>
-                            <th>Break Scheduling</th>
-                            <th>Predictive Model</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr class="cmp-our">
-                            <td>Boreas Sensor</td>
-                            <td>AED 200–400</td>
-                            <td>5–7 days</td>
-                            <td>~10 g</td>
-                            <td>IP67</td>
-                            <td class="cmp-yes">✓</td>
-                            <td class="cmp-yes">✓</td>
-                            <td class="cmp-yes">✓</td>
-                        </tr>
-                        <tr>
-                            <td>CORE 2 (greenTEG)</td>
-                            <td>~AED 900</td>
-                            <td>6 days</td>
-                            <td>8.6 g</td>
-                            <td>IPX7</td>
-                            <td class="cmp-no">✗</td>
-                            <td class="cmp-no">✗</td>
-                            <td class="cmp-no">✗</td>
-                        </tr>
-                        <tr>
-                            <td>SlateSafety BAND V2</td>
-                            <td>AED 1,100+</td>
-                            <td>24–100 hr</td>
-                            <td>—</td>
-                            <td>IP68</td>
-                            <td class="cmp-partial">Partial</td>
-                            <td class="cmp-no">✗</td>
-                            <td class="cmp-no">✗</td>
-                        </tr>
-                        <tr>
-                            <td>HeatSense Kit</td>
-                            <td>~AED 1,500</td>
-                            <td>—</td>
-                            <td>—</td>
-                            <td>—</td>
-                            <td class="cmp-partial">Partial</td>
-                            <td class="cmp-no">✗</td>
-                            <td class="cmp-no">✗</td>
-                        </tr>
-                        <tr>
-                            <td>Bodytrak</td>
-                            <td>Enterprise enquiry</td>
-                            <td>—</td>
-                            <td>—</td>
-                            <td>—</td>
-                            <td class="cmp-partial">Partial</td>
-                            <td class="cmp-no">✗</td>
-                            <td class="cmp-no">✗</td>
-                        </tr>
-                    </tbody>
-                </table>
+                <p style="font-size:0.9rem;color:var(--text-secondary);max-width:720px;">
+                    The Sensing Platform is intended to sit alongside existing safety, scheduling, and HR tools as a dedicated layer for heat risk management. It is being designed to offer fleet-level analytics, individualized work/rest logic, and predictive planning capabilities at a cost point that is competitive with other occupational safety technologies. Detailed product comparisons are available on request and may require a separate NDA.
+                </p>
             </div>
         </div>
     </section>
@@ -553,13 +464,7 @@
                 <li><span class="ref-num">Flouris</span> Flouris AD et al. (2025). Wearable device-based interventions
                     in heat-exposed outdoor workers. <a href="https://doi.org/10.1186/s12889-025-24262-2"
                         target="_blank">BMC Public Health →</a></li>
-                <li><span class="ref-num">CORE 2</span> greenTEG CORE 2 Technical Specs. <a
-                        href="https://help.corebodytemp.com/en/articles/10446468-technical-specifications-core-1"
-                        target="_blank">corebodytemp.com →</a></li>
-                <li><span class="ref-num">greenteg</span> greenTEG heat injury cost (~AED 300K). <a
-                        href="https://www.greenteg.com/en/calera-gt-work-safety" target="_blank">greenteg.com →</a></li>
-                <li><span class="ref-num">SlateSafety</span> SlateSafety BAND V2 Specs. <a
-                        href="https://slatesafety.com/products/band-v2/" target="_blank">slatesafety.com →</a></li>
+                <!-- Brand-specific sensor specification references removed to keep focus on directional outcomes. -->
             </ul>
         </div>
     </section>
@@ -568,10 +473,8 @@
     <section class="section bg-sky" style="padding-top:5rem;padding-bottom:5rem;">
         <div class="section-inner" style="text-align:center;">
             <span class="section-label reveal" style="margin:0 auto 1rem;display:inline-flex;">Next Level</span>
-            <h2 class="section-title reveal">Add Active Cooling Stations</h2>
-            <p class="section-desc reveal" style="margin:0 auto 2.5rem;">Combine the sensing platform with palmar
-                vasocooling stations for up to 35% productivity uplift and 50% reduction in absenteeism, the most
-                powerful heat protection available.</p>
+            <h2 class="section-title reveal">Add Cooling Stations</h2>
+            <p class="section-desc reveal" style="margin:0 auto 2.5rem;">Combine the sensing platform with shared cooling stations for up to 35% productivity uplift and 50% reduction in absenteeism in representative scenarios, offering one of the most powerful heat protection approaches available.</p>
             <a href="platform.html" class="btn btn-primary reveal">Explore the Full Platform →</a>
         </div>
     </section>
@@ -605,6 +508,7 @@
         <div class="footer-bottom">
             <span>© 2026 Boreas. All rights reserved.</span>
             <span>Built for extreme heat.</span>
+            <span style="font-size:0.75rem;color:var(--text-muted);">The information on this site is directional, subject to change, and provided solely for market research purposes.</span>
         </div>
     </footer>
 
