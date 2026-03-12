@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boreas — Heat Cooling Solutions for Extreme Environments</title>
+  <meta name="description"
+    content="Affordable, evidence-based cooling technology for workers and communities facing extreme heat. Passive solutions, biometric monitoring, and active cooling platforms.">
+  <link rel="icon" type="image/png" href="images/Boreas_Logo_Blue.png">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* ── Homepage-specific ── */
+    .solution-teaser {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .teaser-card {
+      background: white;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      transition: all var(--transition-base);
+      position: relative;
+      overflow: hidden;
+      text-decoration: none;
+      display: block;
+      box-shadow: var(--shadow-card);
+    }
+
+    .teaser-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--grad-blue);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition-base);
+    }
+
+    .teaser-card:hover {
+      border-color: rgba(37, 99, 235, 0.18);
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    .teaser-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .teaser-num {
+      font-family: var(--font-primary);
+      font-size: 3rem;
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 1rem;
+      background: var(--grad-blue);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .teaser-card h3 {
+      color: var(--text-primary);
+      margin-bottom: 0.6rem;
+    }
+
+    .teaser-card p {
+      color: var(--text-secondary);
+      font-size: 0.93rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .teaser-link {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--color-accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: gap var(--transition-fast);
+    }
+
+    .teaser-card:hover .teaser-link {
+      gap: 0.7rem;
+    }
+
+    /* mission strip */
+    .mission-strip {
+      background: white;
+      border-top: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
+      padding: 5rem 2rem;
+    }
+
+    .mission-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .mission-inner blockquote {
+      font-family: var(--font-primary);
+      font-size: 1.6rem;
+      font-weight: 500;
+      font-style: italic;
+      line-height: 1.45;
+      color: var(--text-primary);
+      border-left: 3px solid var(--color-accent);
+      padding-left: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .figure-caption {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 0.6rem;
+      font-style: italic;
+    }
+
+    .wbgt-scale {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .wbgt-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border);
+      background: var(--color-bg);
+    }
+
+    .wbgt-temp {
+      font-family: var(--font-primary);
+      font-weight: 800;
+      font-size: 1.05rem;
+      min-width: 60px;
+      flex-shrink: 0;
+    }
+
+    .wbgt-bar-track {
+      flex: 1;
+      height: 6px;
+      background: rgba(30, 60, 120, 0.08);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .wbgt-bar {
+      height: 100%;
+      border-radius: 3px;
+    }
+
+    .wbgt-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      min-width: 160px;
+      text-align: right;
+    }
+
+    /* impact stats — light sky bg */
+    .impact-section {
+      background: linear-gradient(160deg, #dbeafe 0%, #e0f2fe 60%, #f0f9ff 100%);
+      padding: 6rem 2rem;
+    }
+
+    .impact-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .stat-tiles {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+
+    @media (max-width: 900px) {
+      .solution-teaser {
+        grid-template-columns: 1fr;
+      }
+
+      .mission-inner {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .stat-tiles {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .stat-tiles {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ── Navigation ────────────────────────────────────── -->
+  <nav class="nav">
+    <div class="nav-logo">
+      <img src="images/Boreas_Logo_Blue.png" alt="Boreas" style="height:32px;width:auto;">
+      <span class="logo-text">Boreas</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="problem.html">The Problem</a></li>
+      <li><a href="solutions.html">Existing Approaches</a></li>
+      <li><a href="sensing.html">Sensing Platform</a></li>
+      <li><a href="platform.html">Full Platform</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="platform.html#contact" class="nav-cta">Get Started &#8594;</a></li>
+    </ul>
+    <div class="nav-hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- ── Hero ─────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-content">
+
+        <h1 class="hero-title animate-fade-up delay-1">
+          Keeping People Safe<br>
+          <span class="line-highlight">in Extreme Heat</span>
+        </h1>
+
+        <p class="hero-desc animate-fade-up delay-2">
+          Extreme heat already kills millions and leads to huge financial losses for businesses across India and South Asia. We provide affordable, evidence-based cooling solutions
+          (from basic cooling wearables to intelligent biometric monitoring) that keep workers productive and safe when
+          temperatures become dangerous.
+        </p>
+
+        <div class="hero-actions animate-fade-up delay-3">
+          <a href="solutions.html" class="btn btn-primary">Explore Solutions →</a>
+          <a href="problem.html" class="btn btn-secondary">The Science of Heat</a>
+        </div>
+
+        <div class="hero-stat-row animate-fade-up delay-3">
+          <div class="hero-stat">
+            <div class="number" data-counter="259" data-suffix="B" data-decimals="0">259B</div>
+            <div class="label">annual labour hours India may lose to heat and humidity (various studies)</div>
+          </div>
+          <div class="hero-stat">
+            <div class="number" data-counter="3" data-suffix="B" data-decimals="0">3B</div>
+            <div class="label">people in heat-risk zones by 2050</div>
+          </div>
+          <div class="hero-stat">
+            <div class="number" data-counter="35" data-suffix="%" data-decimals="0">35%</div>
+            <div class="label">productivity uplift from our full platform</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-image animate-fade-up delay-2">
+        <img src="images/figures/20250511_134612.jpg" alt="Workers in extreme heat conditions" style="filter: brightness(0.75);">
+      </div>
+    </div>
+  </section>
+
+  <div class="glow-divider"></div>
+
+  <!-- ── Mission Strip ─────────────────────────────────── -->
+  <div class="mission-strip">
+    <div class="mission-inner">
+      <div>
+        <span class="section-label">Our Mission</span>
+        <blockquote>
+          Technical solutions can enable productive survival in regions others would abandon.
+        </blockquote>
+        <p>
+          Inhabitants increasingly exposed to extreme heat need low-cost tools to survive and maintain
+          economic productivity. Existing solutions fail them, either through cost barriers, limited mobility, or both.
+          We are building that missing layer.</p>
+        <p style="font-size:0.85rem;color:var(--text-muted);margin-top:0.75rem;">
+          <a href="problem.html#physics" style="color:var(--color-accent);">See how wet-bulb temperature (WBGT) is defined &#8594;</a>
+        </p>
+        <div style="margin-top: 2rem;">
+          <a href="problem.html" class="btn btn-secondary">Read the full problem statement →</a>
+        </div>
+      </div>
+
+      <div>
+        <span class="section-label">Labor Productivity vs. Temperature</span>
+        <p style="margin-bottom: 1rem; font-size: 0.9rem;">Select an activity and adjust the temperature slider to see how heat erodes work capacity at different WBGT levels.</p>
+
+        <!-- ── Interactive Heat-Productivity Chart ── -->
+        <div id="heat-chart-wrap" style="background:white;border:1px solid var(--color-border);border-radius:var(--radius-md);padding:1.25rem 1.5rem 1rem;font-family:var(--font-body);">
+
+          <!-- WBGT Slider -->
+          <div id="wbgt-slider-wrap" style="margin-bottom:1.25rem;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+              <span style="font-size:0.82rem;color:#475569;font-weight:600;">Adjust WBGT Temperature</span>
+              <span id="wbgt-value" style="font-size:1.1rem;font-weight:800;color:#f97316;"></span>
+            </div>
+            <input type="range" id="wbgt-slider" min="20" max="37" step="0.5" value="30" 
+              style="width:100%;height:8px;border-radius:4px;background:linear-gradient(to right,#22c55e 0%,#fbbf24 40%,#f97316 70%,#ef4444 100%);cursor:pointer;-webkit-appearance:none;appearance:none;">
+            <div style="display:flex;justify-content:space-between;font-size:0.7rem;color:#94a3b8;margin-top:0.25rem;">
+              <span>20°C (Low risk)</span>
+              <span>25°C</span>
+              <span>30°C</span>
+              <span>33°C</span>
+              <span>37°C (Extreme)</span>
+            </div>
+          </div>
+
+          <!-- Activity selector -->
+          <div id="activity-btns" style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1.1rem;"></div>
+
+          <!-- Selected activity info bar -->
+          <div id="activity-info" style="display:flex;gap:1.5rem;flex-wrap:wrap;margin-bottom:0.9rem;padding:0.65rem 1rem;background:#f8fafc;border-radius:6px;border:1px solid #e2e8f0;font-size:0.82rem;color:#475569;"></div>
+
+          <!-- SVG chart -->
+          <svg id="heat-svg" viewBox="0 0 560 260" style="width:100%;height:auto;display:block;" aria-label="Labor productivity vs WBGT chart"></svg>
+
+          <!-- Loss callout -->
+          <div id="loss-callout" style="margin-top:0.75rem;padding:0.65rem 1rem;border-radius:6px;font-size:0.83rem;display:flex;gap:1.5rem;flex-wrap:wrap;"></div>
+
+          <p style="font-size:0.72rem;color:#94a3b8;margin-top:0.6rem;">
+            Curve: Smallcombe et al., <em>Int J Biometeorol</em> 66, 2463–2476 (2022). Activity metabolic rates from ISO 8996 / published field studies. Productivity loss = 1 − capacity at operating WBGT.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Impact Stats ───────────────────────────────────── -->
+  <section class="impact-section">
+    <div class="impact-inner">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;margin-bottom:3rem;">
+        <div>
+          <span class="section-label reveal">The Scale of the Crisis</span>
+          <h2 class="section-title reveal">Heat Is Already a Catastrophe</h2>
+          <p class="reveal">India already experiences some of the world's highest heat stress on workers — from agricultural fields to construction sites and delivery work in major cities. The physiological limits of outdoor labor are being tested today.</p>
+        </div>
+        <div class="reveal" style="border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-card);">
+          <img src="images/fig_deadly_wbgt.png"
+            alt="Global map of days per year when temperature and humidity pose a mortality risk"
+            style="width:100%;height:auto;display:block;">
+          <p style="font-size:0.75rem;color:var(--text-muted);text-align:center;padding:0.5rem 1rem;font-style:italic;">
+            Days/year when heat poses a mortality risk, historical (1991–2005) vs. +2°C scenario. Source: Mora et al.
+            (2017)</p>
+        </div>
+      </div>
+
+      <div class="stat-tiles">
+        <div class="stat-tile reveal">
+          <div class="big-num" style="font-size:2.2rem;">259B</div>
+          <div class="sub">estimated labour hours India loses annually to heat and humidity</div>
+        </div>
+        <div class="stat-tile reveal delay-1">
+          <div class="big-num" data-counter="20" data-suffix="B" data-decimals="0">20B</div>
+          <div class="sub">person-days/yr over WBGT 30°C each in Indonesia, Bangladesh &amp; Pakistan by 2030</div>
+        </div>
+        <div class="stat-tile reveal delay-2">
+          <div class="big-num" style="font-size:2.2rem;">₹71L</div>
+          <div class="sub">average cost of a single heat exhaustion workplace injury</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Solutions Overview ─────────────────────────────── -->
+  <section class="section">
+    <div class="section-inner">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;margin-bottom:3.5rem;">
+        <div>
+          <span class="section-label reveal">Our Products</span>
+          <h2 class="section-title reveal">Four Tiers of Protection</h2>
+        <p class="reveal">From simple basic cooling for under ₹2,000 to intelligent, sensor-driven active cooling
+            systems. We have a solution for every budget and worksite.</p>
+        </div>
+        <div class="reveal" style="border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-card);">
+          <img src="images/img_products.png" alt="Worker heat cooling accessories"
+            style="width:100%;height:auto;display:block;">
+        </div>
+      </div>
+
+      <div class="solution-teaser reveal">
+        <a href="solutions.html" class="teaser-card">
+          <div class="teaser-num">01</div>
+          <h3>Basic Cooling Kit</h3>
+          <p>Evaporative towels, wristbands, neck fans, PCM tubes, and shade: evidence-based basics that return 15–90
+            minutes of effective work per shift at roughly ₹200–₹5,500 per item. Immediately deployable with no infrastructure required.</p>
+          <span class="teaser-link">View basic solutions →</span>
+        </a>
+
+        <a href="solutions.html#scheduling" class="teaser-card">
+          <div class="teaser-num">02</div>
+          <h3>Scheduling &amp; Behavioral</h3>
+          <p>Shift timing, rest/shade cycles, and hydration stations, tailored to your site's shift patterns and workforce. Low upfront cost interventions that deliver
+            10–25% productivity recovery on peak heat days.</p>
+          <span class="teaser-link">Learn more →</span>
+        </a>
+
+        <a href="sensing.html" class="teaser-card">
+          <div class="teaser-num">03</div>
+          <h3>Sensing Platform</h3>
+          <p>Chest-mounted biometric sensors + AI dashboard. Real-time core temperature, individualized break
+            scheduling, early-warning alerts. ₹4,500–₹9,000/worker + ₹450–₹1,350/month.</p>
+          <span class="teaser-link">Explore sensing →</span>
+        </a>
+
+        <a href="platform.html" class="teaser-card">
+          <div class="teaser-num">04</div>
+          <h3>Sensing + Cooling Platform</h3>
+          <p>The full system: biometrics + thermoelectric palm-cooling stations. Up to 35% work output uplift and 50%
+            reduction in heat-related absenteeism. ₹13,500–₹54,000/worker.</p>
+          <span class="teaser-link">See the platform →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ─────────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="nav-logo" style="position:static;">
+          <img src="images/Boreas_Logo_White.png" alt="Boreas" style="height:36px;width:auto;">
+        </div>
+        <p>Evidence-based heat cooling solutions for workers in extreme environments.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h5>Products</h5>
+          <ul>
+            <li><a href="solutions.html">Existing Approaches</a></li>
+            <li><a href="sensing.html">Sensing Platform</a></li>
+            <li><a href="platform.html">Full Platform</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Learn</h5>
+          <ul>
+            <li><a href="problem.html">The Problem</a></li>
+            <li><a href="problem.html#references">References</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="platform.html#contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Boreas. All rights reserved.</span>
+      <span>Built for extreme heat.</span>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+  <script>
+  (function () {
+    // ── Data ──────────────────────────────────────────────────────────────
+    // Capacity curve digitised from Smallcombe et al. (2022), acclimatised workers.
+    // capacity = fraction of max sustainable work output (0–1) at each WBGT °C.
+    // Fitted as a piecewise linear approximation through the published curve.
+    const CURVE = [
+      { wbgt: 15, cap: 1.00 },
+      { wbgt: 18, cap: 1.00 },
+      { wbgt: 22, cap: 0.98 },
+      { wbgt: 25, cap: 0.92 },
+      { wbgt: 28, cap: 0.80 },
+      { wbgt: 30, cap: 0.65 },
+      { wbgt: 32, cap: 0.45 },
+      { wbgt: 33, cap: 0.33 },
+      { wbgt: 34, cap: 0.22 },
+      { wbgt: 35, cap: 0.12 },
+      { wbgt: 36, cap: 0.05 },
+      { wbgt: 37, cap: 0.00 },
+    ];
+
+    // Activities: name, watts (midpoint), wbgt_typical (common operating condition),
+    // category colour key, description
+    const ACTIVITIES = [
+      { id: 'cycling',    label: 'Delivery Cycling',       w: 125, wbgt: 30, cat: 'logistics',     desc: 'Last-mile delivery cycling on urban routes' },
+      { id: 'walking',    label: 'Carrying Loads',         w: 200, wbgt: 30, cat: 'logistics',     desc: 'Walking with 20 kg load (warehouse / port)' },
+      { id: 'bricklaying',label: 'Bricklaying',            w: 280, wbgt: 32, cat: 'construction',  desc: 'Repetitive masonry work, stooped posture' },
+      { id: 'digging',    label: 'Digging / Trenching',    w: 350, wbgt: 32, cat: 'construction',  desc: 'Shovel excavation or manual trenching' },
+      { id: 'concreting', label: 'Concrete Pouring',       w: 300, wbgt: 32, cat: 'construction',  desc: 'Placing and screeding concrete slabs' },
+      { id: 'scaffolding',label: 'Scaffolding Erection',   w: 320, wbgt: 33, cat: 'construction',  desc: 'Lifting and fixing scaffold components overhead' },
+      { id: 'lifting',    label: 'Heavy Lifting',          w: 450, wbgt: 33, cat: 'construction',  desc: 'Manual handling of heavy materials (>25 kg)' },
+      { id: 'roofing',    label: 'Roofing',                w: 380, wbgt: 34, cat: 'construction',  desc: 'Laying tiles or membrane on exposed roof surface' },
+      { id: 'farming',    label: 'Crop Harvesting',        w: 300, wbgt: 33, cat: 'agriculture',   desc: 'Hand-picking or cutting crops in open field' },
+      { id: 'irrigation', label: 'Irrigation Work',        w: 250, wbgt: 32, cat: 'agriculture',   desc: 'Moving pipes and equipment across fields' },
+      { id: 'driving',    label: 'Forklift Operation',     w: 120, wbgt: 30, cat: 'logistics',     desc: 'Seated forklift in non-air-conditioned warehouse' },
+      { id: 'roadwork',   label: 'Road Paving',            w: 400, wbgt: 34, cat: 'construction',  desc: 'Raking and compacting hot asphalt' },
+    ];
+
+    const CAT_COLORS = {
+      construction: { fill: '#f97316', light: '#fff7ed', border: '#fed7aa' },
+      logistics:    { fill: '#3b82f6', light: '#eff6ff', border: '#bfdbfe' },
+      agriculture:  { fill: '#22c55e', light: '#f0fdf4', border: '#bbf7d0' },
+    };
+
+    // ── Helpers ───────────────────────────────────────────────────────────
+    function capacityAt(wbgt) {
+      if (wbgt <= CURVE[0].wbgt) return 1;
+      if (wbgt >= CURVE[CURVE.length - 1].wbgt) return 0;
+      for (let i = 0; i < CURVE.length - 1; i++) {
+        const a = CURVE[i], b = CURVE[i + 1];
+        if (wbgt >= a.wbgt && wbgt <= b.wbgt) {
+          const t = (wbgt - a.wbgt) / (b.wbgt - a.wbgt);
+          return a.cap + t * (b.cap - a.cap);
+        }
+      }
+      return 0;
+    }
+
+    // Capacity curve adjusted for work intensity.
+    // Higher wattage shifts the effective curve left (workers hit limits sooner).
+    // Shift factor: ~0.5°C per 100 W above 100 W baseline (ISO 8996 approximation).
+    function adjustedCapacity(wbgt, watts) {
+      const shift = (watts - 100) / 100 * 0.5;
+      return capacityAt(wbgt + shift);
+    }
+
+    // ── SVG drawing ───────────────────────────────────────────────────────
+    const VW = 560, VH = 260;
+    const PAD = { top: 18, right: 20, bottom: 40, left: 48 };
+    const CW = VW - PAD.left - PAD.right;
+    const CH = VH - PAD.top - PAD.bottom;
+    const WBGT_MIN = 15, WBGT_MAX = 37;
+
+    function xScale(wbgt) { return PAD.left + (wbgt - WBGT_MIN) / (WBGT_MAX - WBGT_MIN) * CW; }
+    function yScale(cap)  { return PAD.top + (1 - cap) * CH; }
+
+    function svgEl(tag, attrs) {
+      const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+      return el;
+    }
+
+    function buildCurvePath(watts) {
+      const steps = 200;
+      let d = '';
+      for (let i = 0; i <= steps; i++) {
+        const wbgt = WBGT_MIN + (i / steps) * (WBGT_MAX - WBGT_MIN);
+        const cap  = adjustedCapacity(wbgt, watts);
+        const x = xScale(wbgt), y = yScale(cap);
+        d += (i === 0 ? 'M' : 'L') + x.toFixed(1) + ',' + y.toFixed(1) + ' ';
+      }
+      return d;
+    }
+
+    // Current state
+    let currentActivity = null;
+    let currentWBGT = 30;
+
+    function renderChart(activity, wbgt) {
+      const svg = document.getElementById('heat-svg');
+      svg.innerHTML = '';
+      const col = CAT_COLORS[activity.cat];
+
+      // ── Background zones ──
+      const zones = [
+        { x1: 15, x2: 25, label: 'Low risk',      fill: '#f0fdf4' },
+        { x1: 25, x2: 30, label: 'Caution',        fill: '#fefce8' },
+        { x1: 30, x2: 33, label: 'High risk',      fill: '#fff7ed' },
+        { x1: 33, x2: 37, label: 'Extreme',        fill: '#fef2f2' },
+      ];
+      zones.forEach(z => {
+        const rx = xScale(z.x1), rw = xScale(z.x2) - xScale(z.x1);
+        svg.appendChild(svgEl('rect', { x: rx, y: PAD.top, width: rw, height: CH, fill: z.fill }));
+        const lx = rx + rw / 2;
+        const lt = svgEl('text', { x: lx, y: PAD.top + 10, 'text-anchor': 'middle', fill: '#94a3b8', 'font-size': '7.5', 'font-family': 'sans-serif' });
+        lt.textContent = z.label;
+        svg.appendChild(lt);
+      });
+
+      // ── Grid lines & Y axis ──
+      [0, 0.25, 0.5, 0.75, 1].forEach(cap => {
+        const y = yScale(cap);
+        svg.appendChild(svgEl('line', { x1: PAD.left, y1: y, x2: PAD.left + CW, y2: y, stroke: '#e2e8f0', 'stroke-width': '0.8' }));
+        const t = svgEl('text', { x: PAD.left - 5, y: y + 3.5, 'text-anchor': 'end', fill: '#64748b', 'font-size': '9', 'font-family': 'sans-serif' });
+        t.textContent = (cap * 100) + '%';
+        svg.appendChild(t);
+      });
+
+      // ── X axis ticks ──
+      [15, 20, 25, 28, 30, 32, 33, 34, 35, 37].forEach(w => {
+        const x = xScale(w);
+        svg.appendChild(svgEl('line', { x1: x, y1: PAD.top + CH, x2: x, y2: PAD.top + CH + 4, stroke: '#94a3b8', 'stroke-width': '0.8' }));
+        const t = svgEl('text', { x, y: PAD.top + CH + 13, 'text-anchor': 'middle', fill: '#64748b', 'font-size': '9', 'font-family': 'sans-serif' });
+        t.textContent = w + '°';
+        svg.appendChild(t);
+      });
+
+      // Axis labels
+      const xLabel = svgEl('text', { x: PAD.left + CW / 2, y: VH - 2, 'text-anchor': 'middle', fill: '#475569', 'font-size': '10', 'font-family': 'sans-serif' });
+      xLabel.textContent = 'Wet-Bulb Globe Temperature (WBGT °C)';
+      svg.appendChild(xLabel);
+
+      const yLabel = svgEl('text', { x: 10, y: PAD.top + CH / 2, 'text-anchor': 'middle', fill: '#475569', 'font-size': '10', 'font-family': 'sans-serif', transform: `rotate(-90, 10, ${PAD.top + CH / 2})` });
+      yLabel.textContent = 'Work Capacity';
+      svg.appendChild(yLabel);
+
+      // ── Filled area under curve ──
+      const fillPath = buildCurvePath(activity.w) +
+        ` L${xScale(WBGT_MAX).toFixed(1)},${yScale(0).toFixed(1)} L${xScale(WBGT_MIN).toFixed(1)},${yScale(0).toFixed(1)} Z`;
+      svg.appendChild(svgEl('path', { d: fillPath, fill: col.fill, opacity: '0.18' }));
+
+      // ── Curve line ──
+      svg.appendChild(svgEl('path', { d: buildCurvePath(activity.w), fill: 'none', stroke: col.fill, 'stroke-width': '2.2', 'stroke-linecap': 'round' }));
+
+      // ── Slider WBGT marker (from slider) ──
+      const opX = xScale(wbgt);
+      const opCap = adjustedCapacity(wbgt, activity.w);
+      const opY = yScale(opCap);
+
+      // Vertical dashed line
+      svg.appendChild(svgEl('line', { x1: opX, y1: PAD.top, x2: opX, y2: opY, stroke: col.fill, 'stroke-width': '1.2', 'stroke-dasharray': '4,3', opacity: '0.7' }));
+      // Horizontal dashed line
+      svg.appendChild(svgEl('line', { x1: PAD.left, y1: opY, x2: opX, y2: opY, stroke: col.fill, 'stroke-width': '1.2', 'stroke-dasharray': '4,3', opacity: '0.7' }));
+      // Dot
+      svg.appendChild(svgEl('circle', { cx: opX, cy: opY, r: '6', fill: col.fill, stroke: 'white', 'stroke-width': '2' }));
+
+      // Label at dot
+      const labelX = opX + 8, labelY = opY - 8;
+      const bg = svgEl('rect', { x: labelX - 2, y: labelY - 10, width: 58, height: 14, rx: 3, fill: 'white', opacity: '0.88' });
+      svg.appendChild(bg);
+      const dotLabel = svgEl('text', { x: labelX, y: labelY, fill: col.fill, 'font-size': '9.5', 'font-weight': '700', 'font-family': 'sans-serif' });
+      dotLabel.textContent = Math.round(opCap * 100) + '% capacity';
+      svg.appendChild(dotLabel);
+
+      // ── Loss shading (area between 100% and actual) ──
+      const lossPath = `M${xScale(WBGT_MIN).toFixed(1)},${yScale(1).toFixed(1)} ` +
+        buildCurvePath(activity.w).replace(/^M[^ ]+ /, '') +
+        ` L${xScale(WBGT_MAX).toFixed(1)},${yScale(1).toFixed(1)} Z`;
+      svg.appendChild(svgEl('path', { d: lossPath, fill: '#ef4444', opacity: '0.07' }));
+
+      // ── Chart border ──
+      svg.appendChild(svgEl('rect', { x: PAD.left, y: PAD.top, width: CW, height: CH, fill: 'none', stroke: '#e2e8f0', 'stroke-width': '1' }));
+    }
+
+    function renderInfo(activity, wbgt) {
+      const col = CAT_COLORS[activity.cat];
+      const opCap = adjustedCapacity(wbgt, activity.w);
+      const lostPct = Math.round((1 - opCap) * 100);
+      const lostMins = Math.round((1 - opCap) * 480);
+
+      const info = document.getElementById('activity-info');
+      info.innerHTML = `
+        <span><strong style="color:#1e293b;">Activity:</strong> ${activity.desc}</span>
+        <span><strong style="color:#1e293b;">Metabolic rate:</strong> ~${activity.w} W</span>
+        <span><strong style="color:#1e293b;">Selected WBGT:</strong> ${wbgt}°C</span>
+      `;
+
+      const callout = document.getElementById('loss-callout');
+      callout.style.background = col.light;
+      callout.style.border = `1px solid ${col.border}`;
+      callout.innerHTML = `
+        <span style="font-size:1.4rem;font-weight:900;color:${col.fill};min-width:52px;">${lostPct}%</span>
+        <div>
+          <strong style="color:#1e293b;display:block;margin-bottom:0.15rem;">Productivity lost at WBGT ${wbgt}°C</strong>
+          <span style="color:#475569;">≈ ${lostMins} minutes of effective work lost per 8-hour shift for <em>${activity.label.toLowerCase()}</em> workers.</span>
+        </div>
+      `;
+    }
+
+    function updateSliderDisplay(wbgt) {
+      const valueEl = document.getElementById('wbgt-value');
+      let riskLabel = 'Low risk';
+      let riskColor = '#22c55e';
+      if (wbgt >= 33) { riskLabel = 'Extreme'; riskColor = '#ef4444'; }
+      else if (wbgt >= 30) { riskLabel = 'High risk'; riskColor = '#f97316'; }
+      else if (wbgt >= 25) { riskLabel = 'Caution'; riskColor = '#eab308'; }
+      valueEl.innerHTML = `<span style="color:${riskColor}">${wbgt}°C</span> <span style="font-size:0.75rem;font-weight:500;color:#64748b;">(${riskLabel})</span>`;
+    }
+
+    function setActive(activity) {
+      currentActivity = activity;
+      document.querySelectorAll('.act-btn').forEach(b => {
+        const isActive = b.dataset.id === activity.id;
+        const col = CAT_COLORS[ACTIVITIES.find(a => a.id === b.dataset.id).cat];
+        b.style.background = isActive ? col.fill : 'transparent';
+        b.style.color = isActive ? 'white' : '#475569';
+        b.style.borderColor = isActive ? col.fill : '#e2e8f0';
+      });
+      renderChart(activity, currentWBGT);
+      renderInfo(activity, currentWBGT);
+    }
+
+    function onSliderChange(wbgt) {
+      currentWBGT = wbgt;
+      updateSliderDisplay(wbgt);
+      if (currentActivity) {
+        renderChart(currentActivity, wbgt);
+        renderInfo(currentActivity, wbgt);
+      }
+    }
+
+    // ── Build buttons ──────────────────────────────────────────────────────
+    const btnWrap = document.getElementById('activity-btns');
+    ACTIVITIES.forEach(act => {
+      const col = CAT_COLORS[act.cat];
+      const btn = document.createElement('button');
+      btn.className = 'act-btn';
+      btn.dataset.id = act.id;
+      btn.textContent = act.label;
+      btn.style.cssText = `
+        padding: 0.3rem 0.75rem;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        border: 1px solid #e2e8f0;
+        background: transparent;
+        color: #475569;
+        cursor: pointer;
+        transition: all 0.15s;
+        font-family: inherit;
+      `;
+      btn.addEventListener('mouseenter', () => {
+        if (btn.style.background === 'transparent' || btn.style.background === '') {
+          btn.style.background = col.light;
+          btn.style.borderColor = col.border;
+          btn.style.color = col.fill;
+        }
+      });
+      btn.addEventListener('mouseleave', () => {
+        const active = ACTIVITIES.find(a => a.id === document.querySelector('.act-btn[style*="white"]')?.dataset.id);
+        if (!active || active.id !== act.id) {
+          btn.style.background = 'transparent';
+          btn.style.borderColor = '#e2e8f0';
+          btn.style.color = '#475569';
+        }
+      });
+      btn.addEventListener('click', () => setActive(act));
+      btnWrap.appendChild(btn);
+    });
+
+    // ── Legend ──
+    const legend = document.createElement('div');
+    legend.style.cssText = 'display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:0.75rem;font-size:0.75rem;color:#64748b;';
+    [['construction','Construction'],['logistics','Logistics'],['agriculture','Agriculture']].forEach(([cat, label]) => {
+      const c = CAT_COLORS[cat];
+      legend.innerHTML += `<span style="display:flex;align-items:center;gap:0.3rem;"><span style="width:10px;height:10px;border-radius:50%;background:${c.fill};display:inline-block;"></span>${label}</span>`;
+    });
+    btnWrap.parentNode.insertBefore(legend, btnWrap);
+
+    // ── Setup slider ──
+    const slider = document.getElementById('wbgt-slider');
+    slider.addEventListener('input', (e) => {
+      onSliderChange(parseFloat(e.target.value));
+    });
+
+    // Style the slider thumb
+    const sliderStyle = document.createElement('style');
+    sliderStyle.textContent = `
+      #wbgt-slider::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: white;
+        border: 3px solid #f97316;
+        cursor: pointer;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      }
+      #wbgt-slider::-moz-range-thumb {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: white;
+        border: 3px solid #f97316;
+        cursor: pointer;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      }
+    `;
+    document.head.appendChild(sliderStyle);
+
+    // ── Init ──
+    updateSliderDisplay(currentWBGT);
+    setActive(ACTIVITIES[0]);
+  })();
+  </script>
+</body>
+
+</html>
